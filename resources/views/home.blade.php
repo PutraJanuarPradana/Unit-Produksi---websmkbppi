@@ -512,14 +512,14 @@
             @auth
     @if(auth()->user()->role === 'admin')
         {{-- ADMIN: ke halaman kelola gallery --}}
-        <a href="{{ route('admin.gallery.index') }}" class="btn btn-outline-primary">Kelola Gallery</a>
+        <a href="{{ route('admin.gallery.index') }}" class="btn btn-outline-primary" style="border-radius:50%14px;">Kelola Gallery</a>
     @else
         {{-- USER: ke halaman lihat semua gallery --}}
-        <a href="{{ route('gallery.index') }}" class="btn btn-outline-primary">Selengkapnya</a>
+        <a href="{{ route('gallery.index') }}" class="btn btn-outline-primary" style="border-radius:20px;">Selengkapnya</a>
     @endif
 @else
     {{-- BELUM LOGIN: tetap bisa lihat gallery --}}
-    <a href="{{ route('gallery.index') }}" class="btn btn-outline-primary">Selengkapnya</a>
+    <a href="{{ route('gallery.index') }}" class="btn btn-outline-primary" style="border-radius:20px;">Selengkapnya</a>
 @endauth
         </div>
 </section>
@@ -846,7 +846,7 @@ function showJurusan(id, nama, deskripsi, logo, link) {
     <!-- CONTENT -->
     <div style="padding:0 18px 18px 18px;">
       <div style="font-size:22px; font-weight:900; margin-bottom:6px; color:#1f2a37;">
-        SPMB 2025/2026
+        SPMB 2027/2028
       </div>
 
       <div style="font-size:15px; line-height:1.6; color:#374151; margin-bottom:14px;">

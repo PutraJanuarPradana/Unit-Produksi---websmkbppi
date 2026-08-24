@@ -76,6 +76,10 @@ public function logout(Request $request)
     // Tampilkan dashboard
     public function dashboard()
     {
-        return view('dashboard');
+        if (auth()->user()->role === 'admin') {
+            return redirect()->route('admin.articles.index');
+        }
+
+        return redirect()->route('home');
     }
 }

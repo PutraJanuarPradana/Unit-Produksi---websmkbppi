@@ -22,7 +22,6 @@ use App\Http\Controllers\CKEditorController;
 
 
 
-Route::delete('ekskul-photo/{photo}', [EkskulController::class, 'destroyPhoto'])->name('ekskul.photo.destroy');
 Route::get('/ekskul', [EkskulController::class, 'index'])->name('ekskul.index');
 Route::get('/ekskul/{id}', [EkskulController::class, 'show'])->name('ekskul.show');
 
@@ -47,15 +46,18 @@ Route::get('/', function () {
 });
 
 
-Route::get('/home', function () {
-    return view('home');
-})->name('home')->middleware('auth');
-
-
 
 
 Route::get('news', [NewsController::class, 'index'])->name('news.index');
 Route::get('news/{news}', [NewsController::class, 'show'])->name('news.show');
+
+Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/news/create', [NewsController::class, 'create'])->name('news.create');
+    Route::post('/news', [NewsController::class, 'store'])->name('news.store');
+    Route::get('/news/{news}/edit', [NewsController::class, 'edit'])->name('news.edit');
+    Route::put('/news/{news}', [NewsController::class, 'update'])->name('news.update');
+    Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('news.destroy');
+});
 
 
 
@@ -67,7 +69,6 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
 
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('/gallery', GalleryController::class);
-    Route::get('/admin/gallery', [GalleryController::class, 'index'])->name('admin.gallery.index');
 });
 
 Route::middleware(['auth', 'is_admin'])->group(function () {
@@ -149,15 +150,14 @@ use App\Http\Controllers\PpdbController;
 Route::get('/ppdb', [PpdbController::class, 'create'])->name('ppdb.create');
 Route::post('/ppdb', [PpdbController::class, 'store'])->name('ppdb.store');
 
-// ADMIN (sesuaikan middleware admin kamu kalau ada)
+// ADMIN
 Route::middleware(['auth', 'is_admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/ppdb', [PpdbController::class, 'index'])->name('ppdb.index');
+        Route::get('/ppdb/export-pdf', [PpdbController::class, 'exportPdf'])->name('ppdb.export.pdf');
     });
-
-    Route::get('/admin/ppdb/export-pdf', [PpdbController::class, 'exportPdf'])->name('admin.ppdb.export.pdf');
 
 
     

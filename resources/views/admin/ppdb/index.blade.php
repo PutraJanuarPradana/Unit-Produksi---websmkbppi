@@ -5,7 +5,8 @@
 @section('content')
 <div class="container" style="margin-top:30px;">
     <h3>Data Pendaftar PPDB</h3>
-    <a href="{{ route('admin.ppdb.export.pdf') }}" class="btn btn-sm btn-danger mt-2">
+    <a href="{{ route('admin.ppdb.export.pdf') }}" class="btn btn-sm btn-danger mt-2" style="background-color: #0079eb;
+  color: white; border: #1796da;">
     Export PDF
 </a>
 

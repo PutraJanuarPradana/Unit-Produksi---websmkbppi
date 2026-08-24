@@ -6,7 +6,6 @@ use App\Models\Ekskul;
 use App\Models\Article;
 use App\Models\News;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class EkskulController extends Controller
 {
@@ -128,18 +127,26 @@ public function update(Request $request, $id)
     {
         // Cari ekskul berdasarkan ID
         $ekskul = Ekskul::findOrFail($id);
-    
-        // Hapus logo ekskul dari storage jika ada
-        if ($ekskul->logo) {
-            Storage::delete($ekskul->logo);
+
+        // Hapus file logo dari storage jika ada
+        if ($ekskul->logo && file_exists(public_path('storage/' . $ekskul->logo))) {
+            unlink(public_path('storage/' . $ekskul->logo));
         }
-    
-    
+
+        // Hapus semua foto kegiatan dulu (file fisik + record),
+        // karena FK ekskul_photos -> ekskuls memakai onDelete('restrict')
+        foreach ($ekskul->photos as $photo) {
+            if ($photo->photo && file_exists(public_path('storage/' . $photo->photo))) {
+                unlink(public_path('storage/' . $photo->photo));
+            }
+            $photo->delete();
+        }
+
         // Hapus data ekskul dari database
         $ekskul->delete();
-    
+
         // Redirect dengan pesan sukses
-        return redirect()->route('ekskul.index')->with('success', 'Ekskul berhasil dihapus.');
+        return redirect()->route('admin.ekskul.index')->with('success', 'Ekskul berhasil dihapus.');
     }
 
    

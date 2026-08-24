@@ -11,9 +11,15 @@ class GalleryController extends Controller
 
     public function index()
     {
-        $galleries = Gallery::paginate(9); // Betul, gunakan paginate
+        $galleries = Gallery::paginate(9);
 
-        return view('admin.gallery.index', compact('galleries'));
+        // Route admin -> tampilkan view kelola gallery
+        if (request()->routeIs('admin.*')) {
+            return view('admin.gallery.index', compact('galleries'));
+        }
+
+        // Route publik -> tampilkan galeri untuk pengunjung
+        return view('gallery.index', compact('galleries'));
     }
 
     public function create()
@@ -74,6 +80,10 @@ public function update(Request $request, Gallery $gallery)
 
     public function destroy(Gallery $gallery)
     {
+        if ($gallery->image && file_exists(public_path('storage/' . $gallery->image))) {
+            unlink(public_path('storage/' . $gallery->image));
+        }
+
         $gallery->delete();
         return redirect()->route('admin.gallery.index')->with('success', 'Gambar berhasil dihapus');
     }

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use Illuminate\Http\Request;
 use App\Models\News;
-use Illuminate\Support\Facades\Storage;
 
 
 class ArticleController extends Controller
@@ -124,8 +123,8 @@ public function destroy($id)
 {
     $article = Article::findOrFail($id);
 
-    if ($article->image) {
-        Storage::delete('public/' . $article->image);
+    if ($article->image && file_exists(public_path('storage/' . $article->image))) {
+        unlink(public_path('storage/' . $article->image));
     }
 
     $article->delete();

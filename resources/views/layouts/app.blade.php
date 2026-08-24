@@ -5,18 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     
-    <link rel="stylesheet" href="{{ url('css/style.css') }}">
-    
-    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <title>SMK BPPI Baleendah</title>
     <style>
         
@@ -25,15 +18,17 @@
 
     <title>@yield('title', 'SMK BPPI')</title>
     
-    <!-- Link ke CSS -->
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
     <!-- Link ke JavaScript -->
     <script src="{{ asset('js/script.js') }}" defer></script>
 </head>
 <body>
     <style>
+    /* Ruang aman agar konten tidak tertutup navbar fixed (tinggi navbar ±150px).
+       Pakai padding, bukan margin, agar tidak collapse ke parent. */
+    main.container {
+        padding-top: 160px;
+    }
+
     .footer-section {
         background-color: #f8f9fa;
         padding: 40px 20px;
@@ -110,10 +105,11 @@
 <li class="dropdown">
     <a href="#">Program Keahlian</a>
     <ul class="dropdown-menu">
-        <li><a href="{{ url('jurusan/1') }}">PPLG</a></li>
-        <li><a href="{{ url('jurusan/2') }}">AKL</a></li>
-        <li><a href="{{ url('jurusan/4') }}">ACP</a></li>
-        <li><a href="{{ url('jurusan/3') }}">TJKT</a></li>
+        @forelse ($navJurusans as $navJurusan)
+            <li><a href="{{ route('jurusan.show', $navJurusan->id) }}">{{ $navJurusan->nama_jurusan }}</a></li>
+        @empty
+            <li><a href="{{ route('jurusan.index') }}">Lihat Semua Jurusan</a></li>
+        @endforelse
     </ul>
 </li>
 
@@ -168,7 +164,6 @@
     <!-- Konten Utama -->
    
 
-     <div class="tes">adadad</div>
      <div class="container">
 
          <main class="container mt-5">

@@ -12,8 +12,9 @@ class StaffController extends Controller
 
     public function index()
 {
-    $teachingStaffs = Staff::where('type', 'pengajar')->paginate(10);
-    $tuStaffs       = Staff::where('type', 'tu')->paginate(10);
+    // Tampilkan SEMUA data (tanpa batas per halaman)
+    $teachingStaffs = Staff::where('type', 'pengajar')->orderBy('id')->get();
+    $tuStaffs       = Staff::where('type', 'tu')->orderBy('id')->get();
 
     // Kalau yang akses route admin (admin.staff.index), tampilkan view admin
     if (request()->routeIs('admin.*')) {

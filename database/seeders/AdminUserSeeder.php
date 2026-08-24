@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
         // Buat user admin
         $admin = User::create([
             'name' => 'Admin',
-            'email' => 'admin@gmail.com',
+            'email' => 'admin1@gmail.com',
             'password' => Hash::make('123123123'), // ganti sesuai kebutuhan
         ]);
 

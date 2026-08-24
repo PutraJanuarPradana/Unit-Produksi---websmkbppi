@@ -69,25 +69,12 @@ if ($request->hasFile('photos')) {
         $photoName = time() . '_' . $photo->getClientOriginalName();
         $photo->move(public_path('storage/jurusan_photos'), $photoName);
 
-        
-        $jurusan->photos()->create([
-            'path' => 'jurusan_photos/' . $photoName
+        // Simpan ke dalam database
+        $jurusan->jurusanphotos()->create([
+            'photo' => 'jurusan_photos/' . $photoName
         ]);
     }
 }
-
-        // Simpan foto kegiatan jika ada
-        if ($request->hasFile('photos')) {
-            foreach ($request->file('photos') as $photo) {
-                // Simpan foto dan ambil path-nya
-                $path = $photo->store('jurusan_photos', 'public');
-        
-                // Simpan ke dalam database
-                $jurusan->jurusanphotos()->create([
-                    'photo' => $path // Pastikan kolom sesuai dengan database
-                ]);
-            }
-        }
         
         
         
@@ -150,6 +137,19 @@ if ($request->hasFile('photos')) {
 
     public function destroy(Jurusan $jurusan)
     {
+        // Hapus file logo dari storage jika ada
+        if ($jurusan->logo_jurusan && file_exists(public_path('storage/' . $jurusan->logo_jurusan))) {
+            unlink(public_path('storage/' . $jurusan->logo_jurusan));
+        }
+
+        // Hapus semua foto kegiatan (file fisik + record)
+        foreach ($jurusan->jurusanphotos as $photo) {
+            if ($photo->photo && file_exists(public_path('storage/' . $photo->photo))) {
+                unlink(public_path('storage/' . $photo->photo));
+            }
+            $photo->delete();
+        }
+
         $jurusan->delete();
         return redirect()->route('jurusan.index')->with('success', 'Jurusan berhasil dihapus.');
     }

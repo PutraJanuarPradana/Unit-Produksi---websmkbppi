@@ -21,9 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('layout.app', function ($view) {
-            $jurusanList = Jurusan::all();
-            $view->with('jurusanList', $jurusanList);
+        // Bagikan daftar jurusan ke navbar (layouts.app) untuk semua halaman
+        View::composer('layouts.app', function ($view) {
+            $view->with('navJurusans', Jurusan::orderBy('id')->get(['id', 'nama_jurusan']));
         });
     }
 }

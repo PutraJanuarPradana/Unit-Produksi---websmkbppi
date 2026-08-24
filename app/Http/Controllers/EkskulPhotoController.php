@@ -22,21 +22,5 @@ class EkskulPhotoController extends Controller
     // Kembali ke halaman edit ekskul
     return back()->with('success', 'Foto kegiatan berhasil dihapus.');
 }
-
-public function destroy($id)
-{
-    $photo = Photo::findOrFail($id);
-
-    if ($photo->photo && Storage::disk('public')->exists($photo->photo)) {
-        Storage::disk('public')->delete($photo->photo);
-    }
-
-    $photo->delete();
-
-    return redirect()->back()->with('success', 'Foto berhasil dihapus');
-}
-
-
-
 }
 
