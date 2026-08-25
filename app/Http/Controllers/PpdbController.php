@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\PpdbRegistration;
+use App\Support\SpmbPeriod;
 use Illuminate\Http\Request;
 
 class PpdbController extends Controller
@@ -10,19 +11,31 @@ class PpdbController extends Controller
     // USER: form
     public function create()
     {
+        if (!SpmbPeriod::isActive()) {
+            return redirect()->route('home')->with('error', 'Pendaftaran SPMB sudah ditutup.');
+        }
+
         return view('ppdb.create');
     }
 
     // USER: simpan
     public function store(Request $request)
     {
+        if (!SpmbPeriod::isActive()) {
+            return redirect()->route('home')->with('error', 'Pendaftaran SPMB sudah ditutup.');
+        }
+
         $validated = $request->validate([
             'nama_lengkap'   => 'required|string|max:255',
             'jurusan'        => 'required|string|max:255',
-            'whatsapp'       => 'required|string|max:50',
+            'whatsapp'       => 'required|string|regex:/^[0-9]{9,16}$/',
             'asal_sekolah'   => 'required|string|max:255',
             'alamat_lengkap' => 'required|string',
-            'tahun_lulus'    => 'required|string|max:10',
+            'tahun_lulus'    => 'required|digits:4',
+        ], [
+            'required'       => ':attribute wajib diisi.',
+            'whatsapp.regex' => 'Nomor Whatsapp hanya boleh berisi angka (9-16 digit), contoh: 081234567890.',
+            'tahun_lulus.digits' => 'Tahun Lulus harus 4 digit angka, contoh: 2026.',
         ]);
 
         PpdbRegistration::create($validated);

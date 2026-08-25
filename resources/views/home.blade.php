@@ -71,10 +71,10 @@
                             @auth
                                 @if(auth()->user()->role === 'admin')
                         <li><a href="{{ route('admin.ppdb.index') }}">PPDB</a></li>
-                                    @else
+                                    @elseif(\App\Support\SpmbPeriod::isActive())
                         <li><a href="{{ route('ppdb.create') }}">PPDB</a></li>
                                     @endif
-                                @else
+                                @elseif(\App\Support\SpmbPeriod::isActive())
                         <li><a href="{{ route('ppdb.create') }}">PPDB</a></li>
                              @endauth
                     </ul>
@@ -810,7 +810,8 @@ function showJurusan(id, nama, deskripsi, logo, link) {
 
 
 
-    <!-- POPUP PPDB -->
+    @if(\App\Support\SpmbPeriod::isActive())
+<!-- POPUP PPDB -->
 <div id="ppdbPopupOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:9999;">
   <div style="
       background:#fff;
@@ -899,6 +900,7 @@ function showJurusan(id, nama, deskripsi, logo, link) {
     }
   });
 </script>
+@endif
 
 
 </body>

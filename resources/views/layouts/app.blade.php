@@ -196,6 +196,33 @@
             }, 3500);
         </script>
     @endif
+    @if (session('error'))
+        <div id="flash-error" style="
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 9999;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        ">
+            {{ session('error') }}
+        </div>
+        <script>
+            setTimeout(() => {
+                const msg = document.getElementById('flash-error');
+                if (msg) {
+                    msg.style.opacity = '0';
+                    msg.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => msg.remove(), 500);
+                }
+            }, 3500);
+        </script>
+    @endif
              @yield('content') 
             </main>
         </div>

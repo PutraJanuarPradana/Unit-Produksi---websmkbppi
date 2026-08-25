@@ -94,6 +94,11 @@
         transition: 0.3s;
     }
 
+    .btn-submit:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
     .form-title {
         font-weight: bold;
         color: var(--anothercolor);
@@ -151,6 +156,7 @@
             <label for="whatsapp">No Telp / Whatsapp:</label>
             <input type="text" name="whatsapp" id="whatsapp"
                    value="{{ old('whatsapp') }}"
+                   inputmode="numeric" maxlength="16"
                    required placeholder="Contoh: 08xxxxxxxxxx">
         </div>
 
@@ -171,10 +177,48 @@
             <label for="tahun_lulus">Tahun Lulus:</label>
             <input type="text" name="tahun_lulus" id="tahun_lulus"
                    value="{{ old('tahun_lulus') }}"
-                   required placeholder="Contoh: 2024">
+                   inputmode="numeric" maxlength="4"
+                   required placeholder="Contoh: 2026">
         </div>
 
-        <button type="submit" class="btn-submit">Kirim Pendaftaran</button>
+        <button type="submit" class="btn-submit" disabled>Kirim Pendaftaran</button>
     </form>
 </div>
+
+<script>
+    (function () {
+        var form = document.querySelector('.form-container form');
+        if (!form) return;
+
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var fields = form.querySelectorAll('[required]');
+
+        function checkFilled() {
+            var filled = true;
+            fields.forEach(function (field) {
+                if (!field.value.trim()) {
+                    filled = false;
+                }
+            });
+            submitBtn.disabled = !filled;
+        }
+
+        fields.forEach(function (field) {
+            field.addEventListener('input', checkFilled);
+            field.addEventListener('change', checkFilled);
+        });
+
+        var digitLimits = { whatsapp: 16, tahun_lulus: 4 };
+        Object.keys(digitLimits).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, digitLimits[id]);
+                checkFilled();
+            });
+        });
+
+        checkFilled();
+    })();
+</script>
 @endsection
