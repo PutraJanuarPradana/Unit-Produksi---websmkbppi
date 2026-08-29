@@ -894,8 +894,9 @@ function showJurusan(id, nama, deskripsi, logo, link) {
   }
 
   window.addEventListener("load", function(){
+    const force = new URLSearchParams(location.search).get("popup") === "1";
     const closed = localStorage.getItem("ppdb_popup_closed");
-    if(!closed){
+    if(force || !closed){
       document.getElementById("ppdbPopupOverlay").style.display = "block";
     }
   });
