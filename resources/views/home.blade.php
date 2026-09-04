@@ -365,9 +365,10 @@
                     <div class="staff-container-2col">
                         @foreach($staffs->take(4) as $staff)
                             <div class="staff-card-large">
-                                <img src="{{ asset('storage/' . $staff->photo) }}" alt="Staff" class="staff-image-large">
+                                <img src="{{ asset('storage/' . $staff->photo) }}" alt="{{ $staff->name }}" class="staff-image-large">
                                 <div class="staff-overlay-large">
-                                    <p class="staff-position-large">{{ $staff->department }}</p>
+                                    <p class="staff-name-large">{{ $staff->name }}</p>
+                                    <p class="staff-position-large"><i class="fa-solid fa-briefcase" style="margin-right:5px;"></i>{{ $staff->position ?? $staff->department }}</p>
                                 </div>
                             </div>
                         @endforeach

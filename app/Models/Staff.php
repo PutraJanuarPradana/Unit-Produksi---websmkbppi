@@ -14,6 +14,7 @@ class Staff extends Model
         'name',
         'photo',
         'department',
+        'position',
         'quote',
         'type',
     ];

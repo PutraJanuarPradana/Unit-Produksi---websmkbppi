@@ -112,8 +112,14 @@
         </div>
 
         <div class="form-group">
-            <label for="department">Jabatan:</label>
+            <label for="department">Bidang / Departemen:</label>
             <input type="text" name="department" id="department" value="{{ $staff->department }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="position">Jabatan:</label>
+            <input type="text" name="position" id="position" value="{{ $staff->position }}" placeholder="Masukkan jabatan, ex: Kepala Sekolah, Guru PPLG">
+            <small style="color:#6c757d;">Jika dikosongkan, akan otomatis mengikuti Bidang/Departemen</small>
         </div>
 
         <div class="form-group">

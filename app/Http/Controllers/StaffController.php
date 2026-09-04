@@ -44,11 +44,12 @@ class StaffController extends Controller
         return view('admin.tim_sekolah.create');
     }
     
- public function store(Request $request)
+  public function store(Request $request)
 {
-    $request->validate([
+     $request->validate([
         'name'       => 'required|string|max:255',
         'department' => 'required|string|max:255',
+        'position'   => 'nullable|string|max:255',
         'quote'      => 'required|string|max:500',
         'photo'      => 'required|image',
         'type'       => 'required|string',
@@ -60,6 +61,7 @@ class StaffController extends Controller
     Staff::create([
         'name'       => $request->name,
         'department' => $request->department,
+        'position'   => $request->position ?: $request->department, // fallback agar jabatan tetap muncul
         'quote'      => $request->quote,
         'photo'      => $path,   // SIMPAN PATH INI
         'type'       => $request->type,
@@ -76,9 +78,10 @@ class StaffController extends Controller
   
 public function update(Request $request, Staff $staff)
 {
-    $request->validate([
+     $request->validate([
         'name'       => 'required|string|max:255',
         'department' => 'required|string|max:255',
+        'position'   => 'nullable|string|max:255',
         'quote'      => 'nullable|string|max:500',
         'photo'      => 'nullable|image',
         'type'       => 'nullable|string',
@@ -87,6 +90,7 @@ public function update(Request $request, Staff $staff)
     $data = [
         'name'       => $request->name,
         'department' => $request->department,
+        'position'   => $request->position ?: $request->department,
         'quote'      => $request->quote,
     ];
 

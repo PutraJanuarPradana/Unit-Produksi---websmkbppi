@@ -121,7 +121,10 @@
         <img src="{{ asset('storage/' . $staff->photo) }}" alt="{{ $staff->name }}" class="staff-photo" onclick="openModal('{{ asset('storage/' . $staff->photo) }}')">
             <div class="staff-info">
                 <h2 class="staff-name">{{ $staff->name }}</h2>
-                <p class="staff-position">{{ $staff->department }}</p>
+                <p class="staff-position"><i class="fa-solid fa-briefcase" style="margin-right:6px;"></i>{{ $staff->position ?? $staff->department }}</p>
+                @if($staff->position && $staff->department && $staff->position != $staff->department)
+                    <p style="font-size:0.80rem;color:#6c757d;margin-bottom:6px;">Bidang: {{ $staff->department }}</p>
+                @endif
                 <blockquote class="staff-quote">"{{ $staff->quote }}"</blockquote>
                 @auth
                     <div class="action-buttons">
@@ -148,7 +151,10 @@
           
             <div class="staff-info">
                 <h2 class="staff-name">{{ $staff->name }}</h2>
-                <p class="staff-position">{{ $staff->position }}</p>
+                <p class="staff-position"><i class="fa-solid fa-briefcase" style="margin-right:6px;"></i>{{ $staff->position ?? $staff->department }}</p>
+                @if($staff->position && $staff->department && $staff->position != $staff->department)
+                    <p style="font-size:0.80rem;color:#6c757d;margin-bottom:6px;">Bidang: {{ $staff->department }}</p>
+                @endif
                 <blockquote class="staff-quote">"{{ $staff->quote }}"</blockquote>
                 @auth
                     <div class="action-buttons">
