@@ -8,6 +8,7 @@ class UpdateDefaultRoleInUsersTable extends Migration
 {
     public function up()
     {
+        return;
         Schema::table('users', function (Blueprint $table) {
             DB::statement("ALTER TABLE users ALTER COLUMN role DROP DEFAULT");
         });
